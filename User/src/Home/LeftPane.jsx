@@ -1,6 +1,6 @@
 import { Link } from "react-router-dom";
 
-function LeftPane({ allEvents }) {
+function LeftPane({ allEvents, onFilterChange }) {
   // Get upcoming events (sorted by date, limited to 5)
   const upcomingEvents = allEvents
     .sort((a, b) => a.id - b.id) // Simple sorting by ID for demo
@@ -60,7 +60,14 @@ function LeftPane({ allEvents }) {
           <h3 className="text-lg font-semibold text-gray-900">
             Upcoming Events
           </h3>
-          <span className="text-sm text-indigo-600 font-medium">View All</span>
+          <button
+            type="button"
+            onClick={() => onFilterChange && onFilterChange("all")}
+            className="text-sm text-indigo-600 font-medium hover:underline"
+            aria-label="View all events"
+          >
+            View All
+          </button>
         </div>
 
         <div className="space-y-4">

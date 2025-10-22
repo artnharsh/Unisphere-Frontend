@@ -2,7 +2,7 @@ import { useState } from "react";
 import FilterBar from "./FilterBar";
 import LeftPane from "./LeftPane";
 import RightPane from "./RightPane";
-import EventCard from "./Event/EventCard";
+import MiddlePane from "./MiddlePane";
 
 function Home() {
   const [activeFilter, setActiveFilter] = useState("all");
@@ -129,40 +129,21 @@ function Home() {
           {/* Left Pane - Sticky */}
           <div className="lg:col-span-1">
             <div className="sticky top-24 h-fit">
-              <LeftPane allEvents={allEvents} />
+              <LeftPane
+                allEvents={allEvents}
+                onFilterChange={handleFilterChange}
+              />
             </div>
           </div>
 
           {/* Main Content - Scrollable */}
           <div className="lg:col-span-3">
-            <div className="mb-6">
-              <h2 className="text-2xl font-bold text-gray-900 mb-2">
-                {activeFilter === "all"
-                  ? "All Events"
-                  : `${activeFilter.toUpperCase()} Events`}
-              </h2>
-              <p className="text-gray-600">
-                {filteredEvents.length} event
-                {filteredEvents.length !== 1 ? "s" : ""} found
-              </p>
-            </div>
-
-            <div className="space-y-6 pb-8">
-              {filteredEvents.map((e) => (
-                <EventCard key={e.id} event={e} currentUser={currentUser} />
-              ))}
-            </div>
-
-            {filteredEvents.length === 0 && (
-              <div className="text-center py-12">
-                <div className="text-gray-400 text-lg mb-2">
-                  No events found
-                </div>
-                <p className="text-gray-500">
-                  Try selecting a different category
-                </p>
-              </div>
-            )}
+            <MiddlePane
+              allEvents={allEvents}
+              filteredEvents={filteredEvents}
+              activeFilter={activeFilter}
+              currentUser={currentUser}
+            />
           </div>
 
           {/* Right Pane - Sticky */}
